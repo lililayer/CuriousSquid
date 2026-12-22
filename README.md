@@ -64,19 +64,21 @@ Several tools are then available:
 ```bash
 python3 SqdEyes -d <path/to/directory> -s <siren>
 ```
-*help* - List every SQDEyes commands
-*quit* / *exit* - Quit console
-*search <query=''>* - Search for keywords in links database
-*request* - Submit a request to obtain a list of documents related to the specified company
-*show <arg>* - Show every argument's related documents. Possible arguments : "docs", "doctypes", "cmps", "cmpnames", "cmpdesc", "cmpgroups", "urls", "tmpdocs"
-*addurl <index=-1>* - You can add a URLDATA with any founded url from the last *request* (type *show tmpdocs* to see them) into a list available during the session, with a description linked to it. You can see them by typing *show urls*
-*addcmp <cmp>* - Create a new CMPDATA with *<cmp>* as the company name, a description is then suggested. (A new CMPDATA is automatically asked when a DOCDATA is linked to a non existent CMPDATA)
-*editcmp <cmp=''>* - Edit a CMPDATA
-*deletecmp <cmp=''>* - Delete a CMPDATA
-*adddoc <path>* - Add a new document to the database from specified path. It will be then duplicated in `SqdEyes/documents/` and serialized into a DOCDATA
-*editdoc <index=-1>* - Edit a DOCDATA
-*deletedoc <index=-1>* - Delete a DOCDATA
-*save* - Save CMPDATAs and DOCDATAs into the `links.json` file
+- *help* - List every SQDEyes commands
+- *quit* / *exit* - Quit console
+- *search <query=''>* - Search for keywords in links database
+- *request* - Submit a request to obtain a list of documents related to the specified company
+- *show <arg>* - Show every argument's related documents. Possible arguments : "docs", "doctypes", "cmps", "cmpnames", "cmpdesc", "cmpgroups", "urls", "tmpdocs"
+- *addurl <index=-1>* - You can add a URLDATA with any founded url from the last *request* (type *show tmpdocs* to see them) into a list available during the session, with a description linked to it. You can see them by typing *show urls*
+- *addcmp <cmp>* - Create a new CMPDATA with *<cmp>* as the company name, a description is then suggested. (A new CMPDATA is automatically asked when a DOCDATA is linked to a non existent CMPDATA)
+- *editcmp <cmp>* - Edit a CMPDATA
+- *deletecmp <cmp>* - Delete a CMPDATA
+- *adddoc <path>* - Add a new document to the database from specified path. It will be then duplicated in `SqdEyes/documents/` and serialized into a DOCDATA
+- *editdoc <index>* - Edit a DOCDATA
+- *deletedoc <index>* - Delete a DOCDATA
+- *save* - Save CMPDATAs and DOCDATAs into the `links.json` file
+
+Note : The console isn't calibrated to read multiple-words arguments. If you need to use more than one keyword at the same time, use *variable="value"* form.
 
 The request for SQDEyes document finding tool is customizable :
 ```bash
