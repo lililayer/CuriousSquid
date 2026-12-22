@@ -10,13 +10,39 @@ and more...
 python librairies :
 - os
 - io
+- ast
 - csv
 - json
+- shlex
 - click
 - pycurl
 - random
+- shutil
+- pathlib
+- inspect
 - requests
 - subprocess
+
+
+## INITIALISATION
+The algorithm for filtering and searching through the leaked offshore company files requires the ICIJ's public dataset. You can download them on there official website :
+
+https://offshoreleaks.icij.org/pages/database
+
+and then extract all in `/Rscs/offshores`
+
+... or you can use this bash script to do it automaticly :
+```bash
+chmod +x init_data.sh
+./init_data.sh
+```
+
+
+## USAGE
+Start the curious console with `-s` followed by the siren's compagny (9 digits strung together) :
+```bash
+python3 CuriousSquid.py -s <siren>
+```
 
 
 ## FUNCTIONALITY
@@ -24,17 +50,35 @@ python librairies :
   - `SOA_session.txt` contains the entire dataset,
   - `SOE_session.txt` contains the list of related companies,
   - `SOP_session.txt` contains the list of related individuals.
-
-* Several tools are then available: 
-  - [f] View the raw data
-  - [g] Search for keywords in StartingTentacle dataset
+You can modify the way CuriousSquid use StartingTentacle options in its `main` function, and SqdEyes in `I` function (just above `main`).
+* Curious Squid run first starting tentacle during its initialization.
+Several tools are then available: 
+  - [f] View raw data
+  - [g] Search for keywords in StartingTentacle data
   - [b] Check if CuriousSquid finds any related individuals listed on the Forbes website
   - [t] Check if CuriousSquid finds any related companies listed on the Fortune website
   - [s] Search for data included in the BODACC database
   - [l] Check if certain companies appear in offshore money-laundering company leaks
-  - [i] Find company administrative documents
+  - [i] Open SQDEyes console (search for and manage administrative documents)
+* SQDEyes stores and links files, so you can manage a local "database"
+```bash
+python3 SqdEyes -d <path/to/directory> -s <siren>
+```
+*help* - List every SQDEyes commands
+*quit* / *exit* - Quit console
+*search <query=''>* - Search for keywords in links database
+*request* - Submit a request to obtain a list of documents related to the specified company
+*show <arg>* - Show every argument's related documents. Possible arguments : "docs", "doctypes", "cmps", "cmpnames", "cmpdesc", "cmpgroups", "urls", "tmpdocs"
+*addurl <index=-1>* - You can add a URLDATA with any founded url from the last *request* (type *show tmpdocs* to see them) into a list available during the session, with a description linked to it. You can see them by typing *show urls*
+*addcmp <cmp>* - Create a new CMPDATA with *<cmp>* as the company name, a description is then suggested. (A new CMPDATA is automatically asked when a DOCDATA is linked to a non existent CMPDATA)
+*editcmp <cmp=''>* - Edit a CMPDATA
+*deletecmp <cmp=''>* - Delete a CMPDATA
+*adddoc <path>* - Add a new document to the database from specified path. It will be then duplicated in `SqdEyes/documents/` and serialized into a DOCDATA
+*editdoc <index=-1>* - Edit a DOCDATA
+*deletedoc <index=-1>* - Delete a DOCDATA
+*save* - Save CMPDATAs and DOCDATAs into the `links.json` file
 
-* The request for the administrative document search tool is customizable :
+The request for SQDEyes document finding tool is customizable :
 ```bash
 #!/bin/bash
 
@@ -57,35 +101,3 @@ curl 'https://api.pappers.ai/v2/recherche-documents?api_token=97a405f1664a83329a
   -H 'Cache-Control: no-cache' \
   -o ./SqdEyes/output.json
 ```
-
-
-## INITIALISATION
-The algorithm for filtering and searching through the leaked offshore company files requires the ICIJ's public dataset. You can download them on there official website :
-
-https://offshoreleaks.icij.org/pages/database
-
-and then extract all in `/Rscs/offshores`
-
-... or you can use this bash script to do it automaticly :
-```bash
-chmod +x init_data.sh
-./init_data.sh
-```
-
-## USAGE
-Start the curious console with `-s` followed by the siren's compagny (9 digits strung together) :
-```bash
-python3 CuriousSquid.py -s <siren>
-```
-
-You can also execute StartingTentacle with options : 
-```bash
-python3 StartingTentacle -s <siren> -o <path/to/companies.txt> -p <path/to/personalities.txt>
-```
-
-And same for SqdEyes :
-```bash
-python3 SqdEyes -d <path/to/directory> -s <siren>
-```
-
-You can modify the way CuriousSquid use StartingTentacle options in its `main`, and SqdEyes in `I` just above `main`.
