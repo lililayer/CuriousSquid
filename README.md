@@ -16,8 +16,8 @@ python librairies :
 - shlex
 - click
 - pycurl
-- random
 - shutil
+- random
 - pathlib
 - inspect
 - requests
