@@ -284,8 +284,8 @@ def I(sir):
     os.system(f"gnome-terminal -- bash -c \"python3 ./SqdEyes/SqdEyes.py -d \"./SqdEyes\" -s {sir}; read -p 'Press <enter> to exit...'\"")
 
 ### APPLICATION MAIN ### 
-version = "1.6.10-26"
-cmds = 'efgbtsli'
+version = "1.7.2-22.12"
+cmds = '#hefgbtsli'
 @click.command()
 @click.option('-s', default="", help='Company\'s siren to investigate (format integer : xxxxxxxxx)')
 def main(s):
@@ -331,14 +331,15 @@ def main(s):
     
     # Set up console main menu texts
     in_console = True
-    main_console =  '\n\033[1;36m MAIN MENU\033[0m\n'
-    main_console += '\033[0m\n\t\033[1;35m[e]\033[0m\033[3;95m Exit'
-    main_console += '\033[0m\n\t\033[1;35m[f]\033[0m\033[3;95m Show StartingTentacle infos'
-    main_console += '\033[0m\033[0;95m\n\n\tImplemented tools :' + '\033[0m\t\t\033[1;95m|\033[0m\033[0;95m\tStartingTentacle filters :'
-    main_console += '\033[0m\n\t\t\033[1;35m[g]\033[0m\033[3;95m Grep\033[0m\t\t\033[1;95m|\033[0m\t\t\033[1;35m[b]\033[0m\033[3;95m Forbes'
-    main_console += '\033[0m\n\t\t\033[1;35m[s]\033[0m\033[3;95m BODACC\033[0m\t\t\033[1;95m|\033[0m\t\t\033[1;35m[t]\033[0m\033[3;95m Fortune'
-    main_console += '\033[0m\n\t\t\033[1;35m[i]\033[0m\033[3;95m SQDEyes\033[0m\t\t\033[1;95m|\033[0m\t\t\033[1;35m[l]\033[0m\033[3;95m Offshore leaks'
-    main_console += '\033[0m\n\033[0;95m > \033[0m\033[4;95m'
+    console_help =  '\n\033[1;36m [char] Command :\033[0m\n'
+    console_help += '\033[0m\n\t\033[1;35m[e]\033[0m\033[3;95m Exit'
+    console_help += '\033[0m\n\t\033[1;35m[f]\033[0m\033[3;95m Show StartingTentacle infos'
+    console_help += '\033[0m\033[0;95m\n\n\tImplemented tools :' + '\033[0m\t\t\033[1;95m|\033[0m\033[0;95m\tStartingTentacle filters :'
+    console_help += '\033[0m\n\t\t\033[1;35m[g]\033[0m\033[3;95m Grep\033[0m\t\t\033[1;95m|\033[0m\t\t\033[1;35m[b]\033[0m\033[3;95m Forbes'
+    console_help += '\033[0m\n\t\t\033[1;35m[s]\033[0m\033[3;95m BODACC\033[0m\t\t\033[1;95m|\033[0m\t\t\033[1;35m[t]\033[0m\033[3;95m Fortune'
+    console_help += '\033[0m\n\t\t\033[1;35m[i]\033[0m\033[3;95m SQDEyes\033[0m\t\t\033[1;95m|\033[0m\t\t\033[1;35m[l]\033[0m\033[3;95m Offshore leaks'
+    print('\033[0m\n\033[1;35m [h]\033[0m\033[3;95m type \'h\' to show help\033[0m')
+    main_console = '\033[0m\n\033[0;95m > \033[0m\033[4;95m'
     
     ### Console loop ###
     while in_console:
@@ -349,6 +350,9 @@ def main(s):
         if not i in cmds or len(i) != 1:
             print('\033[1;91mBad format !\033[0m')
         else:
+            # help
+            if i == 'h':
+                print(console_help)
             # exit
             if i == 'e':
                 in_console = False
