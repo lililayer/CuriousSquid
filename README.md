@@ -13,10 +13,10 @@ python librairies :
 - ast
 - csv
 - json
-- shlex
 - click
-- pycurl
+- shlex
 - shutil
+- pycurl
 - random
 - pathlib
 - inspect
