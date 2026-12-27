@@ -61,9 +61,6 @@ Several tools are then available:
   - [l] Check if certain companies appear in offshore money-laundering company leaks
   - [i] Open SQDEyes console (search for and manage administrative documents)
 * SQDEyes stores and links files, so you can manage a local "database"
-```bash
-python3 SqdEyes -d <path/to/directory> -s <siren>
-```
   - *help* - List every SQDEyes commands
   - *quit* / *exit* - Quit console
   - *search <query=''>* - Search for keywords in links database
@@ -78,7 +75,7 @@ python3 SqdEyes -d <path/to/directory> -s <siren>
   - *deletedoc <index>* - Delete a DOCDATA
   - *save* - Save CMPDATAs and DOCDATAs into the `links.json` file
 
-Note : The console isn't calibrated to read multiple-words arguments. If you need to use more than one keyword at the same time, use *variable="value"* form.
+*Note : The console isn't calibrated to read multiple-words arguments. If you need to use more than one keyword at the same time, use *variable="value"* form.*
 
 The request for SQDEyes document finding tool is customizable :
 ```bash
@@ -103,3 +100,9 @@ curl 'https://api.pappers.ai/v2/recherche-documents?api_token=97a405f1664a83329a
   -H 'Cache-Control: no-cache' \
   -o ./SqdEyes/output.json
 ```
+
+You can also freely run SqdEyes :
+```bash
+python3 SqdEyes -d <path/to/directory> -s <siren>
+```
+*Just make sure you get a `links.json` and a `documents/` in the specified directory.*
