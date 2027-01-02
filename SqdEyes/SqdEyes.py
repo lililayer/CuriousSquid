@@ -61,8 +61,9 @@ def UPDATEDOCS(path, d):
 # get a list of documents from a siren
 def request_maker(s, d):
     content  = "#!/bin/bash\n\n"
-    content += "# modify 'siren=xxxxxxxxx' and page=x in the url below to adapt the script to the targeted compagny and files lists\n\n"
-    content += f"curl 'https://api.pappers.ai/v2/recherche-documents?api_token=97a405f1664a83329a7d89ebf51dc227b90633c4ba4a2575&q=&siren="+s+"&tri_documents_date_depot_tous=desc&page=1&per_page=10' \\\n"
+    content += "# modify 'siren=xxxxxxxxx' and page=x in the url below to adapt the script to the targeted compagny and files lists\n"
+	content += "# Please set <TOKEN> as API Token in the url bellow\n"
+    content += "curl 'https://api.pappers.ai/v2/recherche-documents?api_token=<TOKEN>&q=&siren="+s+"&tri_documents_date_depot_tous=desc&page=1&per_page=10' \\\n"
     content += "  --compressed \\\n"
     content += "  -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0' \\\n"
     content += "  -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' \\\n"
