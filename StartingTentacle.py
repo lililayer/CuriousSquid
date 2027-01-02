@@ -93,6 +93,7 @@ def AnalyseJSON(json_response, deeper, siren):
             print('\t',l)
     return
 
+# Please set <TOKEN> as API Token in the url bellow
 def GetINFOBySiren(siren, deeper=False):
     r=0
     # Initialize a BytesIO object to hold the response
@@ -100,7 +101,7 @@ def GetINFOBySiren(siren, deeper=False):
     
     c = pycurl.Curl()
     
-    c.setopt(c.URL, f'https://api.pappers.fr/v2/entreprise/cartographie?api_token=97a405f1664a83329a7d89ebf51dc227b90633c4ba4a2575&siren={siren}&inclure_entreprises_dirigees=true&inclure_entreprises_citees=false&inclure_sci=true&autoriser_modifications=true')
+    c.setopt(c.URL, f'https://api.pappers.fr/v2/entreprise/cartographie?api_token=<TOKEN>&siren={siren}&inclure_entreprises_dirigees=true&inclure_entreprises_citees=false&inclure_sci=true&autoriser_modifications=true')
     
     # Set HTTP headers
     headers = ['accept: application/json, text/plain, */*']
